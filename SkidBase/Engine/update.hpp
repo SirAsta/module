@@ -333,7 +333,7 @@ namespace Offsets
     {
         const uintptr_t RequireBypass = ClientOffsets::ScriptContext::RequireBypass;
 
-        const uintptr_t ScriptContextToResume = 0x9E8;
+        const uintptr_t ScriptContextToResume = 0x9F8;
     }
 
     namespace Scripts
