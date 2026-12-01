@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{12345678-1234-1234-1234-1234567890AB}</ProjectGuid>
+    <RootNamespace>SkidBase</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>SkidBase</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <TargetName>skid</TargetName>
+    <TargetExt>.dll</TargetExt>
+    <OutDir>bin\</OutDir>
+    <IntDir>build\obj\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TargetName>skid</TargetName>
+    <TargetExt>.dll</TargetExt>
+    <OutDir>bin\</OutDir>
+    <IntDir>build\obj\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExceptionHandling>Async</ExceptionHandling>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Dependencies;$(ProjectDir)Dependencies\Luau2;$(ProjectDir)Dependencies\Luau2\Common\include;$(ProjectDir)Dependencies\Luau2\Ast\src;$(ProjectDir)Dependencies\Luau2\Bytecode\include;$(ProjectDir)Dependencies\Luau2\Compiler\include;$(ProjectDir)Dependencies\Luau2\VM\include;$(ProjectDir)Dependencies\Luau2\VM\src;$(ProjectDir)Dependencies\cpr\include;$(ProjectDir)Dependencies\curl\include;$(ProjectDir)Dependencies\Zstd\include;$(ProjectDir)Dependencies\imgui;$(ProjectDir)Dependencies\ixwebsocket;$(ProjectDir)Dependencies\mbedtls\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalDependencies>cpr.lib;libcurl_release.lib;Ws2_32.lib;Wldap32.lib;Normaliz.lib;Crypt32.lib;d3d11.lib;dxgi.lib;zstd_static.lib;Winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)Dependencies\curl\lib;$(ProjectDir)Dependencies\cpr\lib;$(ProjectDir)Dependencies\Zstd\lib;$(ProjectDir)Dependencies\mbedtls\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ImportLibrary>$(IntDir)$(TargetName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExceptionHandling>Async</ExceptionHandling>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Dependencies;$(ProjectDir)Dependencies\Luau2;$(ProjectDir)Dependencies\Luau2\Common\include;$(ProjectDir)Dependencies\Luau2\Ast\src;$(ProjectDir)Dependencies\Luau2\Bytecode\include;$(ProjectDir)Dependencies\Luau2\Compiler\include;$(ProjectDir)Dependencies\Luau2\VM\include;$(ProjectDir)Dependencies\Luau2\VM\src;$(ProjectDir)Dependencies\cpr\include;$(ProjectDir)Dependencies\curl\include;$(ProjectDir)Dependencies\Zstd\include;$(ProjectDir)Dependencies\imgui;$(ProjectDir)Dependencies\ixwebsocket;$(ProjectDir)Dependencies\mbedtls\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalDependencies>cpr.lib;libcurl_release.lib;Ws2_32.lib;Wldap32.lib;Normaliz.lib;Crypt32.lib;d3d11.lib;dxgi.lib;zstd_static.lib;Winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)Dependencies\curl\lib;$(ProjectDir)Dependencies\cpr\lib;$(ProjectDir)Dependencies\Zstd\lib;$(ProjectDir)Dependencies\mbedtls\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ImportLibrary>$(IntDir)$(TargetName).lib</ImportLibrary>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="entry.cpp" />
+    <ClCompile Include="Support\Communication\Communication.cpp" />
+    <ClCompile Include="Overlay\graphics.cpp" />
+    <ClCompile Include="Engine\environment\env.cpp" />
+    <ClCompile Include="Engine\environment\hooks\hooks.cpp" />
+    <ClCompile Include="Engine\environment\yielding\yielding.cpp" />
+    <ClCompile Include="Engine\execution\execution.cpp" />
+    <ClCompile Include="Engine\task_scheduler\task_scheduler.cpp" />
+    <ClCompile Include="Engine\environment\libs\actor\actor.cpp" />
+    <ClCompile Include="Engine\environment\libs\bit\bit.cpp" />
+    <ClCompile Include="Engine\environment\libs\cache\cache.cpp" />
+    <ClCompile Include="Engine\environment\libs\closures\closures.cpp" />
+    <ClCompile Include="Engine\environment\libs\crypt\crypt.cpp" />
+    <ClCompile Include="Engine\environment\libs\debug\debug.cpp" />
+    <ClCompile Include="Engine\environment\libs\debug\debug_closure.cpp" />
+    <ClCompile Include="Engine\environment\libs\debug\debug_stack.cpp" />
+    <ClCompile Include="Engine\environment\libs\drawing\drawing.cpp" />
+    <ClCompile Include="Engine\environment\libs\drawingimmediate\drawingimmediate.cpp" />
+    <ClCompile Include="Engine\environment\libs\filedialog\filedialog.cpp" />
+    <ClCompile Include="Engine\environment\libs\filesystem\filesystem.cpp" />
+    <ClCompile Include="Engine\environment\libs\http\gzip.cpp" />
+    <ClCompile Include="Engine\environment\libs\http\http.cpp" />
+    <ClCompile Include="Engine\environment\libs\input\input.cpp" />
+    <ClCompile Include="Engine\environment\libs\instance\instance.cpp" />
+    <ClCompile Include="Engine\environment\libs\luastateproxy\luastateproxy.cpp" />
+    <ClCompile Include="Engine\environment\libs\metatable\metatable.cpp" />
+    <ClCompile Include="Engine\environment\libs\miscellaneous\misc_decompile.cpp" />
+    <ClCompile Include="Engine\environment\libs\miscellaneous\misc_executor.cpp" />
+    <ClCompile Include="Engine\environment\libs\miscellaneous\misc_flags.cpp" />
+    <ClCompile Include="Engine\environment\libs\miscellaneous\misc_identity.cpp" />
+    <ClCompile Include="Engine\environment\libs\miscellaneous\misc_objects.cpp" />
+    <ClCompile Include="Engine\environment\libs\miscellaneous\miscellaneous.cpp" />
+    <ClCompile Include="Engine\environment\libs\oth\oth.cpp" />
+    <ClCompile Include="Engine\environment\libs\raknet\raknet.cpp" />
+    <ClCompile Include="Engine\environment\libs\rconsole\rconsole.cpp" />
+    <ClCompile Include="Engine\environment\libs\reflection\reflection.cpp" />
+    <ClCompile Include="Engine\environment\libs\reflection\reflection_memory.cpp" />
+    <ClCompile Include="Engine\environment\libs\reflection\reflection_property.cpp" />
+    <ClCompile Include="Engine\environment\libs\regex\regex.cpp" />
+    <ClCompile Include="Engine\environment\libs\script\script.cpp" />
+    <ClCompile Include="Engine\environment\libs\signals\signals.cpp" />
+    <ClCompile Include="Engine\environment\libs\websocket\websocket.cpp" />
+    <ClCompile Include="Dependencies\cpr\src\*.cpp" />
+    <ClCompile Include="Dependencies\ixwebsocket\*.cpp" Exclude="Dependencies\ixwebsocket\IXSocketMbedTLS.cpp;Dependencies\ixwebsocket\IXSocketOpenSSL.cpp;Dependencies\ixwebsocket\IXSocketAppleSSL.cpp" />
+    <ClCompile Include="Dependencies\imgui\backends\imgui_impl_dx11.cpp" />
+    <ClCompile Include="Dependencies\imgui\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="Dependencies\imgui\imgui.cpp" />
+    <ClCompile Include="Dependencies\imgui\imgui_draw.cpp" />
+    <ClCompile Include="Dependencies\imgui\imgui_tables.cpp" />
+    <ClCompile Include="Dependencies\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="Dependencies\Luau2\Ast\src\*.cpp" />
+    <ClCompile Include="Dependencies\Luau2\Bytecode\src\*.cpp" />
+    <ClCompile Include="Dependencies\Luau2\Common\src\*.cpp" />
+    <ClCompile Include="Dependencies\Luau2\Compiler\src\*.cpp" />
+    <ClCompile Include="Dependencies\Luau2\VM\src\*.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CrashHandler.hpp" />
+    <ClInclude Include="globals.h" />
+    <ClInclude Include="roblox.h" />
+    <ClInclude Include="Support\Globals.hpp" />
+    <ClInclude Include="Support\Log.hpp" />
+    <ClInclude Include="Support\TPHandler.hpp" />
+    <ClInclude Include="Support\Utils.hpp" />
+    <ClInclude Include="Support\Communication\Communication.hpp" />
+    <ClInclude Include="Overlay\Render.hpp" />
+    <ClInclude Include="Overlay\graphics.h" />
+    <ClInclude Include="Overlay\render_chain.h" />
+    <ClInclude Include="Engine\client_offsets.hpp" />
+    <ClInclude Include="Engine\diagnostics.hpp" />
+    <ClInclude Include="Engine\fflags.hpp" />
+    <ClInclude Include="Engine\update.hpp" />
+    <ClInclude Include="Engine\execution\execution.hpp" />
+    <ClInclude Include="Engine\task_scheduler\task_scheduler.hpp" />
+    <ClInclude Include="Engine\environment\env.hpp" />
+    <ClInclude Include="Engine\environment\hooks\hooks.hpp" />
+    <ClInclude Include="Engine\environment\yielding\yielding.hpp" />
+    <ClInclude Include="Engine\environment\libs\actor\actor.hpp" />
+    <ClInclude Include="Engine\environment\libs\bit\bit.hpp" />
+    <ClInclude Include="Engine\environment\libs\cache\cache.hpp" />
+    <ClInclude Include="Engine\environment\libs\closures\closures.hpp" />
+    <ClInclude Include="Engine\environment\libs\crypt\crypt.hpp" />
+    <ClInclude Include="Engine\environment\libs\crypt\crypt_core.hpp" />
+    <ClInclude Include="Engine\environment\libs\crypt\Sha3.hpp" />
+    <ClInclude Include="Engine\environment\libs\debug\debug.hpp" />
+    <ClInclude Include="Engine\environment\libs\debug\debug_detail.hpp" />
+    <ClInclude Include="Engine\environment\libs\drawing\drawing.hpp" />
+    <ClInclude Include="Engine\environment\libs\drawingimmediate\drawingimmediate.hpp" />
+    <ClInclude Include="Engine\environment\libs\filedialog\filedialog.hpp" />
+    <ClInclude Include="Engine\environment\libs\filesystem\filesystem.hpp" />
+    <ClInclude Include="Engine\environment\libs\http\gzip.hpp" />
+    <ClInclude Include="Engine\environment\libs\http\http.hpp" />
+    <ClInclude Include="Engine\environment\libs\input\input.hpp" />
+    <ClInclude Include="Engine\environment\libs\instance\instance.hpp" />
+    <ClInclude Include="Engine\environment\libs\luastateproxy\luastateproxy.hpp" />
+    <ClInclude Include="Engine\environment\libs\metatable\metatable.hpp" />
+    <ClInclude Include="Engine\environment\libs\miscellaneous\decompiler_bytecode.hpp" />
+    <ClInclude Include="Engine\environment\libs\miscellaneous\decompiler_source.hpp" />
+    <ClInclude Include="Engine\environment\libs\miscellaneous\miscellaneous.hpp" />
+    <ClInclude Include="Engine\environment\libs\miscellaneous\saveinstance_driver.hpp" />
+    <ClInclude Include="Engine\environment\libs\oth\oth.hpp" />
+    <ClInclude Include="Engine\environment\libs\raknet\raknet.hpp" />
+    <ClInclude Include="Engine\environment\libs\rconsole\rconsole.hpp" />
+    <ClInclude Include="Engine\environment\libs\reflection\reflection.hpp" />
+    <ClInclude Include="Engine\environment\libs\reflection\reflection_detail.hpp" />
+    <ClInclude Include="Engine\environment\libs\regex\regex.hpp" />
+    <ClInclude Include="Engine\environment\libs\script\script.hpp" />
+    <ClInclude Include="Engine\environment\libs\signals\custom_signal.hpp" />
+    <ClInclude Include="Engine\environment\libs\signals\signals.hpp" />
+    <ClInclude Include="Engine\environment\libs\websocket\websocket.hpp" />
+    <ClInclude Include="Engine\security\lcgmixing.hpp" />
+    <ClInclude Include="Services\antiafk\antiafk.h" />
+    <ClInclude Include="Services\logging\logging.h" />
+    <ClInclude Include="Dependencies\cpp-httplib\httplib.h" />
+    <ClInclude Include="Dependencies\imgui\imgui.h" />
+    <ClInclude Include="Dependencies\imgui\imgui_internal.h" />
+    <ClInclude Include="Dependencies\nlohmann\json.hpp" />
+    <ClInclude Include="Dependencies\Zstd\include\zstd\xxhash.h" />
+    <ClInclude Include="Dependencies\Zstd\include\zstd\zstd.h" />
+    <ClInclude Include="Dependencies\Luau2\**\*.h" />
+    <ClInclude Include="Dependencies\cpr\include\cpr\*.h" />
+    <ClInclude Include="Dependencies\curl\include\curl\*.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="Dependencies\cpr\lib\cpr.lib" />
+    <Library Include="Dependencies\curl\lib\libcurl_release.lib" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="DeployLocalDecompiler" AfterTargets="Build" Condition="'$(Platform)'=='x64'">
+    <Copy SourceFiles="$(ProjectDir)Dependencies\Tovek\decompiler.exe" DestinationFiles="$(OutDir)decompiler.exe" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)Dependencies\Tovek\LICENSE.txt" DestinationFiles="$(OutDir)Tovek-LICENSE.txt" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

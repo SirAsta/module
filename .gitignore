@@ -1,0 +1,12 @@
+.vs/
+.vs
+Release/
+*.dll
+*.pdb
+*.obj
+*.exp
+*.log
+
+.env
+.env.*
+!.env.example
