@@ -26,5 +26,5 @@ Toolchain and build steps are in [tutorial.md](tutorial.md).
 
 ## Credits
 
-- Asta — maintenance and updates
-- Ravage — original SkidBase source
+- Asta: maintenance and updates
+- Ravage: original SkidBase source
