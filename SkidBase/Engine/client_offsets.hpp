@@ -67,7 +67,7 @@ namespace ClientOffsets
 
     namespace RobloxProperty {
         const uintptr_t GetProperty                      = REBASE(0x1CD5200);
-        const uintptr_t KTable                           = REBASE(0x85EBAB0);
+        const uintptr_t KTable                           = REBASE(0x85EBAB0); //?
         const uintptr_t NameManagerPtr                   = REBASE(0x84DD518);
         const uintptr_t InternPropertyName               = REBASE(0x296B310);
         const uintptr_t LookupPropertyName               = REBASE(0x296B720);
@@ -261,12 +261,12 @@ namespace ClientOffsets
         const uintptr_t Children                         = 0x70;
         const uintptr_t PlaceId                          = 0x1A0;
         const uintptr_t FakeDataModelToDataModel         = 0x1F8;
-        const uintptr_t FakeDataModelPointer             = REBASE(0x8F87688);
+        const uintptr_t FakeDataModelPointer             = REBASE(0x8F87688); //?
         const uintptr_t InParallelPhase                  = 0x55D;
     }
 
     namespace ScriptContext {
-        const uintptr_t Face                             = 0x9F8;
+        const uintptr_t Face                             = 0x9F8; //?
         const uintptr_t RequireBypass                    = 0xA30;
         const uintptr_t DataModel                        = 0x100;
     }
@@ -442,15 +442,15 @@ namespace ClientOffsets
     }
 
     namespace FakeDataModel {
-        const uintptr_t     DataModelDeleterPointer = REBASE(0x8E16360);
-        const uintptr_t     Pointer                 = REBASE(0x8E16368);
+        const uintptr_t     DataModelDeleterPointer = REBASE(0x8F87680); //?
+        const uintptr_t     Pointer                 = REBASE(0x8F87688);
     }
 
     namespace Signal {
         const uintptr_t WeakThreadRefVftable         = REBASE(0x6EF1AC8);
-        const uintptr_t FunctionSlotVftable          = REBASE(0x71977A0);
-        const uintptr_t FunctionSlotAlternateVftable = REBASE(0x7197890);
-        const uintptr_t WaitSlotVftable              = REBASE(0x7197640);
+        const uintptr_t FunctionSlotVftable          = REBASE(0x71977A0); //?
+        const uintptr_t FunctionSlotAlternateVftable = REBASE(0x7197890); //?
+        const uintptr_t WaitSlotVftable              = REBASE(0x7197640); //?
         const uintptr_t WeakObjectRefVftable         = REBASE(0x6EE9288);
         const uintptr_t SignalType                   = REBASE(0x8DEBA50);
         const uintptr_t ConnectionType               = REBASE(0x8CED504);
@@ -484,8 +484,8 @@ namespace ClientOffsets
         const uintptr_t LuauPromoteProto                   = REBASE(0x81674E0);
         const uintptr_t DebugLuauUserDefinedClassesRuntime = REBASE(0x81674C0);
         const uintptr_t LuauFastpcall                      = REBASE(0x81E60C0);
-        const uintptr_t UseRbxTransportClient              = REBASE(0x829C428);
-        const uintptr_t RakNetFallbackToRbxTransport       = REBASE(0x82B0390);
+        const uintptr_t UseRbxTransportClient              = REBASE(0x829C428); //?
+        const uintptr_t RakNetFallbackToRbxTransport       = REBASE(0x82B0390); //?
         const uintptr_t SendsGoThroughConnection           = REBASE(0x80F44C0);
         const uintptr_t RefactorIngressFlow                = REBASE(0x8189A90);
         namespace Reg {
