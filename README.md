@@ -1,34 +1,30 @@
 # SkidBase V2
 
-A Roblox executor module targeting the latest client version.
+Roblox executor module built against the current client version.
 
-| Test | Score |
+## Compatibility
+
+| Suite | Score |
 | --- | --- |
 | sUNC | 85 |
 | UNC | 99 |
 
-## Version
-
-Roblox client `0.748.0.7481526` (`version-2c6fd5e09aaf4cfa`)
+Target client: `0.748.0.7481526` (`version-2c6fd5e09aaf4cfa`).
 
 ## Changelog
 
-- rewritten module core: execution, task scheduler, environment libraries
-- updated offsets and structs
-- updated luau
-- renamed dll to skid.dll
-- organized project folders
-- removed UI and injector projects
+- Rewrote the module core: execution, task scheduler and environment libraries
+- Updated offsets and structures
+- Updated Luau
+- Renamed the output to `skid.dll`
+- Reorganized the project into `SkidBase/`
+- Removed the UI and injector projects
 
-## Note
+## Build
 
-Some parts of the rewrite were by my own module and some from latestv12
+Toolchain and build steps are in [tutorial.md](tutorial.md).
 
 ## Credits
 
-Asta me obviously for updating and what not
-
-Ravage for the Skidbase source [if you contributed to skidbase lemme know and il add you here]
-
-
-new yub x public am I right?
+- Asta — maintenance and updates
+- Ravage — original SkidBase source
