@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <Windows.h>
 #include <Engine/client_offsets.hpp>
@@ -333,7 +333,7 @@ namespace Offsets
     {
         const uintptr_t RequireBypass = ClientOffsets::ScriptContext::RequireBypass;
 
-        const uintptr_t ScriptContextToResume = 0x9F8;
+        const uintptr_t ScriptContextToResume = ClientOffsets::ScriptContext::Face;
     }
 
     namespace Scripts
