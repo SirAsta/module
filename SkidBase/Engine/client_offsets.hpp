@@ -18,7 +18,7 @@ typedef enum
     ERR
 } CoroutineResult;
 
-namespace RBX
+namespace Roblox
 {
 struct LiveThreadRef
 {
@@ -34,7 +34,7 @@ struct debugger_result_t
     std::int32_t result;
     std::int32_t unk[0x4];
 };
-} // namespace RBX
+} // namespace Roblox
 
 namespace ClientOffsets
 {
